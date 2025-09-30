@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual Rock Pet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Left: Rock + Actions -->
+    <div class="col">
+      <h2 class="title">🪨 Virtual Rock Pet <span class="badge" id="ver">v1.5</span></h2>
+      <p class="subtitle">Care for your rock. It will not care back.</p>
+
+      <div class="rock-wrap">
+        <!-- SVG rock for crispness -->
+        <svg class="rock" viewBox="0 0 300 220" aria-label="A completely indifferent rock">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0%" stop-color="#9aa3b1" />
+              <stop offset="100%" stop-color="#6f7886" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M40 160 L90 40 Q110 20 150 30 L240 70 Q270 85 260 130 L230 180 Q220 200 190 200 L70 200 Q50 200 40 180 Z"
+            fill="url(#g)" />
+          <!-- face that never changes -->
+          <circle cx="125" cy="120" r="6" fill="#20264d" />
+          <circle cx="175" cy="120" r="6" fill="#20264d" />
+          <rect x="135" y="140" width="30" height="6" rx="3" fill="#20264d" />
+        </svg>
+        <div class="halo"></div>
+        <div class="confetti" id="confetti"></div>
+      </div>
+
+      <div class="name-row">
+        <input id="name" class="name" placeholder="Name your rock (it won't respond)" maxlength="24" />
+        <button class="btn tooltip" data-tip="Pretend this matters" id="saveName">Adopt Rock</button>
+      </div>
+
+      <div><button class="btn tooltip" data-tip="Yes... Do it, Rock won't care">Clear everything</button></div>
+
+      <div class="actions" style="margin-top:14px">
+        <button class="btn tooltip" id="btnPet" data-tip="It feels… nothing">Pet</button>
+        <button class="btn tooltip" id="btnFeed" data-tip="Rocks are not hungry">Feed</button>
+        <button class="btn tooltip" id="btnTalk" data-tip="Speak your truth to a mineral">Talk</button>
+        <button class="btn tooltip" id="btnSing" data-tip="Serenade the sediment">Sing</button>
+        <button class="btn tooltip" id="btnThrow" data-tip="You wouldn’t. (It won’t move)">Throw</button>
+        <button class="btn tooltip" id="btnNap" data-tip="Shh… it is always sleeping">Nap</button>
+      </div>
+
+      <div class="meters">
+        <div class="meter">
+          <h4>Happiness (estimated)</h4>
+          <div class="bar"><i id="mood"></i></div>
+        </div>
+        <div class="meter">
+          <h4>Hunger (imaginary)</h4>
+          <div class="bar"><i id="hunger"></i></div>
+        </div>
+        <div class="meter">
+          <h4>Obedience (absolute)</h4>
+          <div class="bar"><i id="obed"></i></div>
+        </div>
+      </div>
+
+      <div class="footer">Tip: If nothing happens, that is expected performance.</div>
+    </div>
+
+    <!-- Right: Activity Log -->
+    <div class="col">
+      <h3 class="title">Event Log</h3>
+      <p class="subtitle">A rigorous scientific record of your completely ineffective efforts.</p>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div style="display:flex; gap:10px; margin-top:10px;">
+        <span class="chip">Days owned: <strong id="days">0</strong></span>
+        <span class="chip">Replies heard: <strong id="replies">0</strong></span>
+        <span class="chip">Achievements: <strong id="achs">0</strong></span>
+        <button class="btn" id="export">Export Log</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+
+</html>
